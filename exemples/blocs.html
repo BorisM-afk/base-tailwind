@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocs Tailwind</title>
+  <link rel="stylesheet" href="../dist/output.css">
+</head>
+<body class="bg-white text-gray-900">
+
+<header class="border-b border-gray-200">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between p-4">
+    <a href="#" class="text-xl font-extrabold text-brand">Logo</a>
+
+    <!-- Ordinateur : liens visibles dès md -->
+    <ul class="hidden gap-6 md:flex">
+      <li><a href="#offres" class="hover:text-brand">Offres</a></li>
+      <li><a href="#contact" class="hover:text-brand">Contact</a></li>
+    </ul>
+
+    <!-- Mobile : menu sans JavaScript -->
+    <details class="relative md:hidden">
+      <summary class="cursor-pointer rounded-lg border border-gray-300 px-3 py-2">Menu</summary>
+      <ul class="absolute right-0 mt-2 w-40 space-y-2 rounded-lg bg-white p-4 shadow-lg">
+        <li><a href="#offres">Offres</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<section class="mx-auto grid max-w-5xl items-center gap-8 px-4 py-12 md:grid-cols-2">
+  <div class="text-center md:text-left">
+    <h1 class="text-4xl font-extrabold lg:text-5xl">Un titre clair et fort</h1>
+    <p class="mt-4 text-lg text-gray-600">Une phrase qui explique l'offre.</p>
+    <a href="#offres" class="btn mt-6">Voir les offres</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800" alt="Villa avec piscine" class="h-64 w-full rounded-2xl object-cover md:h-80">
+</section>
+
+<section id="offres" class="mx-auto max-w-5xl px-4 py-12">
+  <h2 class="text-center text-3xl font-bold">Nos offres</h2>
+  <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <article class="overflow-hidden rounded-2xl border border-gray-100 shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+      <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600" alt="Villa" class="h-48 w-full object-cover">
+      <div class="p-6">
+        <span class="rounded-full bg-brand-light px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">Populaire</span>
+        <h3 class="mt-3 text-xl font-bold">Formule Pro</h3>
+        <p class="mt-2 text-gray-500">Description courte de l'offre.</p>
+        <p class="mt-4 text-xl font-extrabold">49 € / mois</p>
+        <a href="#contact" class="btn mt-4">Choisir</a>
+      </div>
+    </article>
+    <!-- Copier l'article pour les autres cartes -->
+  </div>
+</section>
+
+<section id="contact" class="mx-auto max-w-xl px-4 py-12">
+  <h2 class="text-3xl font-bold">Contact</h2>
+  <form class="mt-6 grid gap-4 sm:grid-cols-2">
+    <label class="block">Nom
+      <input type="text" class="mt-1 w-full rounded-lg border border-gray-300 p-2 focus:border-brand focus:outline-2 focus:outline-brand">
+    </label>
+    <label class="block">E-mail
+      <input type="email" class="mt-1 w-full rounded-lg border border-gray-300 p-2 focus:border-brand focus:outline-2 focus:outline-brand">
+    </label>
+    <label class="block sm:col-span-2">Message
+      <textarea rows="4" class="mt-1 w-full rounded-lg border border-gray-300 p-2 focus:border-brand focus:outline-2 focus:outline-brand"></textarea>
+    </label>
+    <button type="submit" class="btn sm:col-span-2">Envoyer</button>
+  </form>
+</section>
+
+<footer class="mt-12 bg-gray-900 text-gray-300">
+  <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 p-6 md:flex-row md:justify-between">
+    <p>© 2026 Mon site</p>
+    <ul class="flex gap-4">
+      <li><a href="#" class="hover:text-white">Mentions</a></li>
+      <li><a href="#" class="hover:text-white">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

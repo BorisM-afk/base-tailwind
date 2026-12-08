@@ -4,6 +4,8 @@
     "ritwickdey.liveserver",
     "formulahendry.auto-close-tag",
     "formulahendry.auto-rename-tag",
-    "ecmel.vscode-html-css"
+    "ecmel.vscode-html-css",
+    "yzhang.markdown-all-in-one",
+    "enkia.tokyo-night"
   ]
 }
