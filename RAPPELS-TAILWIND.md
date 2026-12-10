@@ -347,6 +347,10 @@ code --install-extension bradlc.vscode-tailwindcss --install-extension ritwickde
 
 **Sans terminal** : ouvrir ce dossier, accepter les extensions recommandées, ou `Ctrl + Shift + X` puis `@recommended`.
 
+**Avec le profil** : roue dentée → Profils → Importer un profil → `.vscode/Tailwind-controle.code-profile` (extensions et réglages d'un coup, dans un profil séparé).
+
+**Compiler sans taper la commande** : `Ctrl + Shift + B` lance la tâche « Tailwind : compiler en continu » (fichier `.vscode/tasks.json`).
+
 | Extension | À quoi ça sert |
 |---|---|
 | Tailwind CSS IntelliSense | Propose les classes et montre le CSS au survol |

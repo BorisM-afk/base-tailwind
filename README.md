@@ -4,16 +4,26 @@ Projet de départ prêt à compiler avec le CLI officiel de Tailwind (npm, sans 
 
 ## Démarrer
 
-1. Installer les dépendances une fois : `npm install`
-2. Lancer la surveillance : `npm run watch` (le CSS se recompile à chaque sauvegarde)
+Sur les postes de l'IUT, PowerShell bloque `npm` : taper `npm.cmd` et `npx.cmd` (ou ouvrir un terminal Command Prompt).
+
+1. Installer les dépendances une fois : `npm.cmd install`
+2. Lancer la surveillance : `Ctrl + Shift + B` (tâche « Tailwind : compiler en continu »), ou `npm.cmd run watch`. Le CSS se recompile à chaque sauvegarde.
 3. Clic droit sur `index.html` → **Open with Live Server**
 
-Compiler une fois, sans surveillance : `npm run build`
+Compiler une fois, sans surveillance : `npm.cmd run build`
+
+## Préparer VS Code
+
+Au choix, du plus complet au plus rapide :
+
+- **Profil à importer** : roue dentée en bas à gauche → Profils → Importer un profil → choisir `.vscode/Tailwind-controle.code-profile`. Il installe les 7 extensions et applique les réglages (IA coupée, sauvegarde auto, terminal Command Prompt) dans un profil séparé, sans toucher à ton VS Code habituel.
+- **Extensions recommandées** : ouvrir ce dossier et accepter la proposition de VS Code, ou `Ctrl + Shift + X` puis `@recommended`.
+- **Ligne de commande** : section 14 des rappels.
 
 ## Réviser
 
 1. Lire la section 9 des rappels (marche à suivre) et la refaire dans un dossier vide.
-2. Extensions : section 14 des rappels.
+2. Extensions et profil : partie « Préparer VS Code » ci-dessus.
 3. Blocs tout faits : `exemples/blocs.html`.
 
 Pendant le contrôle, les documents autorisés sont le cours en ligne et la doc Tailwind : ce projet sert à s'entraîner.
