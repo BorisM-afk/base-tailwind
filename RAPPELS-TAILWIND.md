@@ -340,7 +340,7 @@ _Bootstrap : d-flex justify-content-between_
 **Tout installer d'un coup** : copier cette ligne dans le terminal (`Ctrl + ù`) puis Entrée.
 
 ```bash
-code --install-extension bradlc.vscode-tailwindcss --install-extension ritwickdey.liveserver --install-extension formulahendry.auto-close-tag --install-extension formulahendry.auto-rename-tag --install-extension ecmel.vscode-html-css --install-extension yzhang.markdown-all-in-one --install-extension enkia.tokyo-night
+code --install-extension bradlc.vscode-tailwindcss --install-extension austenc.tailwind-docs --install-extension ritwickdey.liveserver --install-extension formulahendry.auto-close-tag --install-extension formulahendry.auto-rename-tag --install-extension ecmel.vscode-html-css --install-extension yzhang.markdown-all-in-one --install-extension enkia.tokyo-night
 ```
 
 **Si `code` n'est pas reconnu** (VS Code portable) : dans le terminal, aller dans le dossier de VS Code et remplacer `code` par `.\bin\code.cmd`.
@@ -354,12 +354,15 @@ code --install-extension bradlc.vscode-tailwindcss --install-extension ritwickde
 | Extension | À quoi ça sert |
 |---|---|
 | Tailwind CSS IntelliSense | Propose les classes et montre le CSS au survol |
+| Tailwind Docs | `Ctrl + Shift + P` puis « Tailwind Docs » : ouvre la bonne page de la doc |
 | Live Server | Ouvre le site et le recharge à chaque sauvegarde |
 | Auto Close Tag | Ferme la balise toute seule |
 | Auto Rename Tag | Renomme la balise fermante avec l'ouvrante |
 | HTML CSS Support | Propose tes classes dans le HTML |
 | Markdown All in One | Écrire `JUSTIFICATIONS.md` |
 | Tokyo Night | Thème (facultatif) |
+
+**Antisèche intégrée** : avec Tailwind CSS IntelliSense, survole une classe (`p-4`, `md:flex`) pour voir le CSS qu'elle produit, et `Ctrl + Espace` dans `class=""` liste toutes les classes possibles, couleurs de ton `@theme` comprises.
 
 Aucune de ces extensions n'est un assistant IA. Pour couper l'IA intégrée à VS Code : réglages, chercher `chat.disableAIFeatures`, cocher. Le dossier `.vscode` de ce projet le fait déjà pour ce projet seulement.
 
