@@ -1,0 +1,29 @@
+==================================================
+1. INSTALLER LES EXTENSIONS + CONFIGURER LE PROFIL "Tailwind" EN 1 LIGNE
+==================================================
+code --profile "Tailwind" --install-extension bradlc.vscode-tailwindcss --install-extension austenc.tailwind-docs --install-extension ritwickdey.liveserver --install-extension formulahendry.auto-close-tag --install-extension formulahendry.auto-rename-tag --install-extension ecmel.vscode-html-css --install-extension yzhang.markdown-all-in-one --install-extension enkia.tokyo-night; $st=Get-Content "$env:APPDATA\Code\User\globalStorage\storage.json" -Raw|ConvertFrom-Json; $loc=($st.userDataProfiles|Where-Object{$_.name -eq 'Tailwind'}).location; $s=if($loc){"$env:APPDATA\Code\User\profiles\$loc\settings.json"}else{"$env:APPDATA\Code\User\settings.json"}; $j=if(Test-Path $s){Get-Content $s -Raw|ConvertFrom-Json}else{[pscustomobject]@{}}; $cfg=@{'workbench.colorTheme'='Tokyo Night Storm';'files.autoSave'='afterDelay';'files.autoSaveDelay'=1000;'files.associations'=@{'*.css'='tailwindcss'};'editor.quickSuggestions'=@{'strings'=$true};'chat.disableAIFeatures'=$true;'editor.inlineSuggest.enabled'=$false}; foreach($k in $cfg.Keys){$j|Add-Member -NotePropertyName $k -NotePropertyValue $cfg[$k] -Force}; $j|ConvertTo-Json -Depth 10|Set-Content $s -Encoding UTF8
+
+
+==================================================
+2. BOUTON DARK / LIGHT POUR CODER TRANQUILLE
+==================================================
+A) Dans src/input.css (juste après @import "tailwindcss";) :
+@custom-variant dark (&:where(.dark, .dark *));
+
+B) Dans index.html (dans <nav>) :
+<button type="button" onclick="document.documentElement.classList.toggle('dark')" class="cursor-pointer rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold dark:border-slate-800">
+    🌓
+</button>
+
+/!\ IMPORTANT AVANT DE RENDRE LE ZIP :
+Supprimer la ligne @custom-variant dark dans src/input.css et le <button> 🌓 dans index.html pour que prefers-color-scheme: dark reste actif par défaut.
+
+
+==================================================
+3. RAPPEL COMMANDES TAILWIND v4 (POSTES IUT)
+==================================================
+npm.cmd init -y
+npm.cmd install -D tailwindcss @tailwindcss/cli
+npx.cmd @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch
+
+Compress-Archive -Path index.html, package.json, JUSTIFICATIONS.md, src, dist -DestinationPath MILETIC_Boris_TP4.zip -Force

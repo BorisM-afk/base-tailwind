@@ -7,5 +7,7 @@
   "files.associations": {
     "*.css": "tailwindcss"
   },
-  "chat.disableAIFeatures": true
+  "chat.disableAIFeatures": true,
+  "editor.inlineSuggest.enabled": false,
+  "workbench.colorTheme": "Tokyo Night Storm"
 }

@@ -32,6 +32,48 @@
         "install"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "Toggle Dark/Light : ajouter le bouton",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$nl=[Environment]::NewLine; $q=[char]34; $c='src/input.css'; if(Test-Path $c){$t=Get-Content $c -Raw; if($t -notmatch 'custom-variant dark'){$t=$t.TrimEnd()+$nl+'@custom-variant dark (&:where(.dark, .dark *));'+$nl; Set-Content $c $t -NoNewline -Encoding UTF8}}; $h='index.html'; if(Test-Path $h){$t=Get-Content $h -Raw; if($t -notmatch 'TOGGLE-DARK-START'){$b='<!-- TOGGLE-DARK-START -->'+$nl+'            <button type='+$q+'button'+$q+' onclick='+$q+'document.documentElement.classList.toggle(''dark'')'+$q+' class='+$q+'cursor-pointer rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-semibold dark:border-slate-800'+$q+'>&#127763;</button>'+$nl+'            <!-- TOGGLE-DARK-END -->'+$nl+'        </nav>'; $t=$t -replace '</nav>',$b; Set-Content $h $t -NoNewline -Encoding UTF8}}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "Toggle Dark/Light : retirer le bouton (avant rendu)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$c='src/input.css'; if(Test-Path $c){$t=Get-Content $c -Raw; $t=$t -replace '(\\r?\\n)?@custom-variant dark \\(&:where\\(\\.dark, \\.dark \\*\\)\\);(\\r?\\n)?','$1'; Set-Content $c $t -NoNewline -Encoding UTF8}; $h='index.html'; if(Test-Path $h){$t=Get-Content $h -Raw; $t=$t -replace '(?s)<!-- TOGGLE-DARK-START -->.*?<!-- TOGGLE-DARK-END -->\\r?\\n\\s*',''; Set-Content $h $t -NoNewline -Encoding UTF8}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "Rendu : créer le ZIP propre (MILETIC_Boris_TP4.zip)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$items=@('index.html','package.json','src','dist','JUSTIFICATIONS.md') | Where-Object { Test-Path $_ }; Compress-Archive -Path $items -DestinationPath 'MILETIC_Boris_TP4.zip' -Force; Write-Host ('ZIP cree : MILETIC_Boris_TP4.zip (' + ($items -join ', ') + ')')"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always"
+      }
     }
   ]
 }
