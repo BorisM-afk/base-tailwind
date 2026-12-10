@@ -19,6 +19,7 @@ Au choix, du plus complet au plus rapide :
 - **Profil à importer** : roue dentée en bas à gauche → Profils → Importer un profil → choisir `.vscode/Tailwind-controle.code-profile`. Il installe les 7 extensions et applique les réglages (IA coupée, sauvegarde auto, terminal Command Prompt) dans un profil séparé, sans toucher à ton VS Code habituel.
 - **Extensions recommandées** : ouvrir ce dossier et accepter la proposition de VS Code, ou `Ctrl + Shift + X` puis `@recommended`.
 - **Ligne de commande** : section 14 des rappels.
+- **Pipette pour les couleurs de la maquette** : section 15 des rappels (outil intégré à Chrome, F12).
 
 ## Réviser
 

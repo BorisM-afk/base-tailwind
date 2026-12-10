@@ -362,3 +362,14 @@ code --install-extension bradlc.vscode-tailwindcss --install-extension ritwickde
 | Tokyo Night | Thème (facultatif) |
 
 Aucune de ces extensions n'est un assistant IA. Pour couper l'IA intégrée à VS Code : réglages, chercher `chat.disableAIFeatures`, cocher. Le dossier `.vscode` de ce projet le fait déjà pour ce projet seulement.
+
+## 15. Prendre une couleur sur la maquette (pipette)
+
+Pas d'extension VS Code fiable pour ça sous Windows : on utilise la pipette intégrée à Chrome, rien à installer.
+
+1. Ouvrir la maquette (image ou PDF) dans Chrome, puis `F12`.
+2. Onglet **Elements**, panneau **Styles** : cliquer sur un petit carré de couleur (par exemple `color` sur `body`).
+3. Cliquer sur la **pipette**, puis sur la couleur voulue dans la maquette.
+4. Passer au format HEX avec les flèches, copier, coller dans `@theme` : `--color-brand: #0f766e;`
+
+La pipette ne voit que ce qui est affiché dans l'onglet Chrome. Sur ton PC perso, PowerToys (Microsoft) a aussi une pipette pour tout l'écran : `Win + Shift + C`.
